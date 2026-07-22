@@ -66,13 +66,10 @@ namespace FloristeriaBridget.Forms
                 return;
             }
 
-            int inicio   = _paginaActual * FilasPorPagina;
+            int inicio = _paginaActual * FilasPorPagina;
             int totalFil = _tablaFiltrada.Rows.Count;
-            int fin      = Math.Min(inicio + FilasPorPagina, totalFil);
-
-            foreach (string col in new[] { "colEditar", "colDesactivar" })
-                if (dgvInventario.Columns.Contains(col))
-                    dgvInventario.Columns.Remove(col);
+            int fin = Math.Min(inicio + FilasPorPagina, totalFil);
+            dgvInventario.Columns.Clear();
 
             DataTable pagina = _tablaFiltrada.Clone();
             for (int i = inicio; i < fin; i++)
@@ -81,7 +78,7 @@ namespace FloristeriaBridget.Forms
             dgvInventario.DataSource = pagina;
             ConfigurarColumnas();
 
-            btnAtras.Enabled     = _paginaActual > 0;
+            btnAtras.Enabled = _paginaActual > 0;
             btnSiguiente.Enabled = fin < totalFil;
         }
 
@@ -89,23 +86,23 @@ namespace FloristeriaBridget.Forms
         {
             if (dgvInventario.Columns.Count == 0) return;
 
-            foreach (string col in new[] { "id_producto", "id_categoria", "cantidad", "activo" })
+    
+            foreach (string col in new[] { "id_producto", "id_categoria", "cantidad", "activo", "id_proveedor" })
                 if (dgvInventario.Columns.Contains(col))
                     dgvInventario.Columns[col].Visible = false;
 
             SetHeader("nombre_producto", "Producto");
-            SetHeader("categoria",       "Categoría");
-            SetHeader("stock",           "Stock");
+            SetHeader("categoria", "Categoría");
+            SetHeader("stock", "Stock");
             SetHeader("precio_unitario", "Precio (L.)");
-            SetHeader("precio_histo",    "Precio Histórico (L.)");  
-            SetHeader("proveedor",       "Proveedor");
-            SetHeader("fecha_ingreso",   "Fecha Ingreso");
+            SetHeader("precio_histo", "Precio Histórico (L.)");
+            SetHeader("proveedor", "Proveedor"); 
+            SetHeader("fecha_ingreso", "Fecha Ingreso");
 
             foreach (string col in new[] { "precio_unitario", "precio_histo" })
                 if (dgvInventario.Columns.Contains(col))
                     dgvInventario.Columns[col].DefaultCellStyle.Format = "N2";
 
-            
             foreach (string col in new[] { "stock", "precio_unitario", "precio_histo" })
                 if (dgvInventario.Columns.Contains(col))
                     dgvInventario.Columns[col].DefaultCellStyle.Alignment =
@@ -466,13 +463,7 @@ namespace FloristeriaBridget.Forms
             }
         }
 
- 
         private void FrmInventario_Load_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void FrmInventario_Load_2(object sender, EventArgs e)
         {
 
         }

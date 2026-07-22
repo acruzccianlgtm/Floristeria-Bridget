@@ -23,7 +23,7 @@ namespace FloristeriaBridget
         {
             FrmInventario inv = new FrmInventario();
             inv.Show();
-            this.Hide();
+            this.Hide(); 
         }
 
         private void btnexit_Click(object sender, EventArgs e)
@@ -43,7 +43,7 @@ namespace FloristeriaBridget
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             FrmListaEmpleados emp = new FrmListaEmpleados();
-            emp.ShowDialog();
+            emp.Show();
             this.Hide();
         }
 
@@ -55,7 +55,14 @@ namespace FloristeriaBridget
         private void btnproveedores_Click(object sender, EventArgs e)
         {
             frmMprov prov = new frmMprov();
-            prov.ShowDialog();
+            prov.Show();
+            this.Hide();
+        }
+
+        private void btnclientes_Click(object sender, EventArgs e)
+        {
+            frmClientes clientes = new frmClientes();
+            clientes.Show();
             this.Hide();
         }
     }

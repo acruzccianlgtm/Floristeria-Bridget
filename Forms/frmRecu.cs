@@ -1,16 +1,20 @@
 ﻿using FloristLogin;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Mail;
+using System.Text;
 using System.Text;
 using System.Threading.Tasks;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
-using System.Net;
-using System.Net.Mail;
 
 namespace FloristeriaBridget.Forms
 {
@@ -30,7 +34,7 @@ namespace FloristeriaBridget.Forms
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             FrmLogin login = new FrmLogin();
-            login.ShowDialog();
+            login.Show();
             this.Close();
         }
 
@@ -44,17 +48,20 @@ namespace FloristeriaBridget.Forms
                 return;
             }
 
-            string conexionString =
-    "Server=localhost;Database=floristeria2;Trusted_Connection=True;";
+                string conexionString =
+                "Server=localhost;Database=floristeria2;Trusted_Connection=True;";
 
-            string query = "SELECT COUNT(*) FROM Usuarios WHERE Correo = @correo";
+            string query =
+            @"SELECT COUNT(*)
+            FROM empleado
+            WHERE correo = @correo";
 
-            
+
 
             using (SqlConnection conexion = new SqlConnection(conexionString))
             {
                 SqlCommand cmd = new SqlCommand(query, conexion);
-                cmd.Parameters.AddWithValue("correo", correoUsuario);
+                cmd.Parameters.AddWithValue("@correo", correoUsuario);
 
                 try
                 {
@@ -63,20 +70,17 @@ namespace FloristeriaBridget.Forms
 
                     if (existe > 0)
                     {
-                        // 2. Si existe, generamos el código de 6 dígitos
                         Random rand = new Random();
                         string codigoGenerado = rand.Next(100000, 999999).ToString();
 
-                        // 3. Enviamos el correo
                         if (EnviarCorreo(correoUsuario, codigoGenerado))
                         {
                             MessageBox.Show("Código enviado con éxito. Serás redirigido.");
 
-                            // 4. PASO CLAVE: Abrimos el Formulario 2 enviándole los datos
                             frmRecu2 frm2 = new frmRecu2(correoUsuario, codigoGenerado);
                             frm2.Show();
 
-                            this.Hide(); // Ocultamos este formulario
+                            this.Close(); 
                         }
                     }
                     else
@@ -95,23 +99,49 @@ namespace FloristeriaBridget.Forms
         {
             try
             {
-                MailMessage correo = new MailMessage();
-                correo.From = new MailAddress("tu_correo@gmail.com", "Floristería");
-                correo.To.Add(correoDestino);
-                correo.Subject = "Código de Seguridad - Floristería";
-                correo.Body = $"Tu código de verificación para cambiar la contraseña es: {codigo}";
+                using (HttpClient client = new HttpClient())
+                {
+                    client.DefaultRequestHeaders.Add("api-key", 
+                        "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");
 
-                SmtpClient smtp = new SmtpClient("smtp.gmail.com");
-                smtp.Port = 587;
-                smtp.Credentials = new NetworkCredential("tu_correo@gmail.com", "tu_contraseña_de_aplicacion");
-                smtp.EnableSsl = true;
+                    var datos = new
+                    {
+                        sender = new
+                        {
+                            name = "Floristería Bridget",
+                            email = "alexfabianvalladareslanza964@gmail.com"
+                        },
+                        to = new[]
+                        {
+                    new { email = correoDestino }
+                },
+                        subject = "Código de recuperación",
+                        htmlContent =
+                        "<h2>Recuperación de contraseña</h2>" +
+                        "<p>Su código de verificación es:</p>" +
+                        "<h1>" + codigo + "</h1>"
+                    };
 
-                smtp.Send(correo);
-                return true;
+                    string json = JsonConvert.SerializeObject(datos);
+
+                    HttpContent contenido =
+                        new StringContent(json, Encoding.UTF8, "application/json");
+
+                    HttpResponseMessage respuesta =
+                        client.PostAsync(
+                            "https://api.brevo.com/v3/smtp/email",
+                            contenido).Result;
+
+                    if (respuesta.IsSuccessStatusCode)
+                        return true;
+
+                    MessageBox.Show(respuesta.Content.ReadAsStringAsync().Result);
+                    return false;
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al enviar el correo: " + ex.Message);
+                MessageBox.Show(ex.Message);
                 return false;
             }
         }

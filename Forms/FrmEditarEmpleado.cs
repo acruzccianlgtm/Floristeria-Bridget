@@ -173,9 +173,5 @@ namespace FloristeriaBridget.Forms
         }
 
 
-        private void FrmEditarEmpleado_Load_2(object sender, EventArgs e)
-        {
-
-        }
     }
 }

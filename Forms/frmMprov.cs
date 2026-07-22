@@ -20,14 +20,21 @@ namespace FloristeriaBridget.Forms
         private void btnMenu_Click(object sender, EventArgs e)
         {
             frmMenu menu = new frmMenu();
-            menu.ShowDialog();
+            menu.Show();
             this.Hide();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
             frmProveedor prov = new frmProveedor();
-            prov.ShowDialog();
+            prov.Show();
+            this.Hide();
+        }
+
+        private void btnCompras_Click(object sender, EventArgs e)
+        {
+            frmOrdenCompra orden = new frmOrdenCompra();
+            orden.Show();
             this.Hide();
         }
     }

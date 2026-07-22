@@ -391,24 +391,11 @@ namespace FloristeriaBridget.Forms
         private void btnMenuPrincipal_Click(object sender, EventArgs e)
         {
             frmMenu menu = new frmMenu();
-            menu.ShowDialog();
+            menu.Show();
             this.Close();
         }
 
-    
-
         private void FrmListaEmpleados_Load_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void FrmListaEmpleados_Load_2(object sender, EventArgs e)
-        {
-
-        }
-
-   
-        private void FrmListaEmpleados_Load_3(object sender, EventArgs e)
         {
 
         }

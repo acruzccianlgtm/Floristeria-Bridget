@@ -73,6 +73,7 @@
             this.btnCompras.Size = new System.Drawing.Size(440, 146);
             this.btnCompras.TabIndex = 3;
             this.btnCompras.UseVisualStyleBackColor = true;
+            this.btnCompras.Click += new System.EventHandler(this.btnCompras_Click);
             // 
             // frmMprov
             // 

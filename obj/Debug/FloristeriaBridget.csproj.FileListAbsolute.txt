@@ -167,3 +167,51 @@ C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\F
 C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmRegistrarEmpleado.resources
 C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmProveedor.resources
 C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmEditarProveedor.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.nuevoProvedor.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\Newtonsoft.Json.dll
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\Newtonsoft.Json.xml
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmVentasDiarias.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmVentasMensuales.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmClientes.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmAgregarC.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmeditarC.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\FloristeriaBridget.exe.config
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\FloristeriaBridget.exe
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\FloristeriaBridget.pdb
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\BouncyCastle.Cryptography.dll
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\itextsharp.dll
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\Newtonsoft.Json.dll
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\BouncyCastle.Cryptography.xml
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\itextsharp.xml
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\bin\Debug\Newtonsoft.Json.xml
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.csproj.AssemblyReference.cache
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmAgregarC.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmClientes.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmeditarC.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmEditarEmpleado.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmEditarProveedor.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmFactura.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmInventario.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmListaEmpleados.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristLogin.FrmLogin.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmMprov.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmNuevaOrdenCompra.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmOrdenCompra.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmProducto.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmProveedor.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmRecu.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmRecu2.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.frmMenu.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmRegistrarEmpleado.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmRegistroVenta.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmVentas.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmVentasDiarias.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.FrmVentasMensuales.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.nuevoProvedor.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Properties.Resources.resources
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.csproj.GenerateResource.cache
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.csproj.CoreCompileInputs.cache
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\Floriste.D61DC631.Up2Date
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.exe
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.pdb
+C:\Users\axvll\Desktop\FloristeriaBridgetsa (2)\FloristeriaBridgetsa (2)\FloristeriaBridgetsa\obj\Debug\FloristeriaBridget.Forms.frmRpedido.resources

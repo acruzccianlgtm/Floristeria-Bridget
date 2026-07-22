@@ -51,5 +51,19 @@ namespace FloristeriaBridget.Forms
         {
 
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            FrmVentasDiarias vdia = new FrmVentasDiarias();
+            vdia.Show();
+            this.Close();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            FrmVentasMensuales vmen = new FrmVentasMensuales();
+            vmen.Show();
+            this.Close();
+        }
     }
 }

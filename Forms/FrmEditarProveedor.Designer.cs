@@ -200,6 +200,7 @@
             this.btnsave.TabIndex = 13;
             this.btnsave.Text = "Guardar";
             this.btnsave.UseVisualStyleBackColor = false;
+            this.btnsave.Click += new System.EventHandler(this.btnsave_Click);
             // 
             // btnexit
             // 

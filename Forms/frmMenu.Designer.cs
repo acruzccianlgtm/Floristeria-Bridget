@@ -112,6 +112,7 @@
             this.btnclientes.Size = new System.Drawing.Size(236, 104);
             this.btnclientes.TabIndex = 4;
             this.btnclientes.UseVisualStyleBackColor = true;
+            this.btnclientes.Click += new System.EventHandler(this.btnclientes_Click);
             // 
             // btninventario
             // 

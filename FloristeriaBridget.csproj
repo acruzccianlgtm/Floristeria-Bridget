@@ -39,6 +39,9 @@
     <Reference Include="itextsharp, Version=5.5.13.5, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
       <HintPath>packages\iTextSharp.5.5.13.5\lib\net461\itextsharp.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -53,8 +56,29 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Classes\ConexionDB.cs" />
+    <Compile Include="Classes\OrdenCompraDAL.cs" />
     <Compile Include="Forms\DatosFactura.cs" />
+    <Compile Include="Forms\DatosOrdenCompra.cs" />
     <Compile Include="Forms\FilaProducto.cs" />
+    <Compile Include="Forms\FilaProductoOC.cs" />
+    <Compile Include="Forms\frmAgregarC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmAgregarC.Designer.cs">
+      <DependentUpon>frmAgregarC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmClientes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmClientes.Designer.cs">
+      <DependentUpon>frmClientes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmeditarC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmeditarC.Designer.cs">
+      <DependentUpon>frmeditarC.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmEditarEmpleado.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -99,6 +123,18 @@
     <Compile Include="Forms\frmMprov.Designer.cs">
       <DependentUpon>frmMprov.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\frmNuevaOrdenCompra.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmNuevaOrdenCompra.Designer.cs">
+      <DependentUpon>frmNuevaOrdenCompra.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmOrdenCompra.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmOrdenCompra.Designer.cs">
+      <DependentUpon>frmOrdenCompra.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmProducto.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -138,11 +174,35 @@
     <Compile Include="Forms\FrmRegistroVenta.Designer.cs">
       <DependentUpon>FrmRegistroVenta.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\frmRpedido.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRpedido.Designer.cs">
+      <DependentUpon>frmRpedido.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\frmVentas.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\frmVentas.Designer.cs">
       <DependentUpon>frmVentas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmVentasDiarias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmVentasDiarias.Designer.cs">
+      <DependentUpon>FrmVentasDiarias.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmVentasMensuales.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmVentasMensuales.Designer.cs">
+      <DependentUpon>FrmVentasMensuales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmVistaOrdenCompra.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmVistaOrdenCompra.Designer.cs">
+      <DependentUpon>FrmVistaOrdenCompra.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\nuevoProvedor.cs">
       <SubType>Form</SubType>
@@ -153,6 +213,15 @@
     <Compile Include="Forms\Seguridad.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\frmAgregarC.resx">
+      <DependentUpon>frmAgregarC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmClientes.resx">
+      <DependentUpon>frmClientes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmeditarC.resx">
+      <DependentUpon>frmeditarC.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmEditarEmpleado.resx">
       <DependentUpon>FrmEditarEmpleado.cs</DependentUpon>
     </EmbeddedResource>
@@ -171,6 +240,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmMprov.resx">
       <DependentUpon>frmMprov.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmNuevaOrdenCompra.resx">
+      <DependentUpon>frmNuevaOrdenCompra.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmOrdenCompra.resx">
+      <DependentUpon>frmOrdenCompra.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmProducto.resx" />
     <EmbeddedResource Include="Forms\frmProveedor.resx">
@@ -191,8 +266,17 @@
     <EmbeddedResource Include="Forms\FrmRegistroVenta.resx">
       <DependentUpon>FrmRegistroVenta.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRpedido.resx">
+      <DependentUpon>frmRpedido.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmVentas.resx">
       <DependentUpon>frmVentas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmVentasDiarias.resx">
+      <DependentUpon>FrmVentasDiarias.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmVentasMensuales.resx">
+      <DependentUpon>FrmVentasMensuales.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\nuevoProvedor.resx">
       <DependentUpon>nuevoProvedor.cs</DependentUpon>
@@ -292,6 +376,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\proveedor envio.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\r.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

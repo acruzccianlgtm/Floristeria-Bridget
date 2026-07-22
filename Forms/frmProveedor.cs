@@ -1,20 +1,21 @@
 ﻿using FloristeriaBridget.Classes;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace FloristeriaBridget.Forms
 {
     public partial class frmProveedor : Form
     {
-        string conexion = "Server=localhost;Database=floristeria2;Trusted_Connection=True;";
+        private readonly string _conexion =
+            "Server=localhost;Database=floristeria2;Trusted_Connection=True;";
+
+        private static readonly Color ColorEditar = Color.FromArgb(183, 110, 172); // morado
+        private static readonly Color ColorDesactivar = Color.FromArgb(210, 60, 60);  // rojo
+        private static readonly Color ColorReactivar = Color.FromArgb(80, 160, 80);  // verde
+        private static readonly Color ColorEditarOff = Color.FromArgb(180, 180, 180); // gris
 
         public frmProveedor()
         {
@@ -24,235 +25,231 @@ namespace FloristeriaBridget.Forms
         private void frmProveedor_Load(object sender, EventArgs e)
         {
             CargarProveedores();
-
         }
 
         private void CargarProveedores()
         {
             try
             {
-                using (SqlConnection cn = new SqlConnection(conexion))
+                foreach (string col in new[] { "colEditar", "colEstado" })
+                    if (dgvProveedores.Columns.Contains(col))
+                        dgvProveedores.Columns.Remove(col);
+
+                using (SqlConnection cn = new SqlConnection(_conexion))
                 {
                     cn.Open();
 
-                    string consulta = "SELECT * FROM Proveedor";
+                    string consulta = @"
+                        SELECT
+                            id_proveedor,
+                            nombre_proveedor,
+                            telefono_proveedor,
+                            correo_proveedor,
+                            direccion_proveedor,
+                            productos,
+                            observaciones,
+                            estado
+                        FROM Proveedor";
 
                     SqlDataAdapter da = new SqlDataAdapter(consulta, cn);
-
                     DataTable dt = new DataTable();
-
                     da.Fill(dt);
 
                     dgvProveedores.DataSource = dt;
-
-                    // Botón Editar
-                    if (!dgvProveedores.Columns.Contains("Editar"))
-                    {
-                        DataGridViewButtonColumn btnEditar = new DataGridViewButtonColumn();
-
-                        btnEditar.Name = "Editar";
-                        btnEditar.HeaderText = "Editar";
-                        btnEditar.Text = "Editar";
-                        btnEditar.UseColumnTextForButtonValue = true;
-
-                        dgvProveedores.Columns.Add(btnEditar);
-
-
-                    }
-
-
-                    // Botón Estado
-                    if (!dgvProveedores.Columns.Contains("Estado"))
-                    {
-                        DataGridViewButtonColumn btnEstado = new DataGridViewButtonColumn();
-
-                        btnEstado.Name = "Estado";
-                        btnEstado.HeaderText = "Estado";
-
-                        // IMPORTANTE
-                        btnEstado.UseColumnTextForButtonValue = false;
-
-                        dgvProveedores.Columns.Add(btnEstado);
-                    }
                 }
+
+                if (dgvProveedores.Columns.Contains("id_proveedor"))
+                    dgvProveedores.Columns["id_proveedor"].Visible = false;
+
+                if (dgvProveedores.Columns.Contains("estado"))
+                    dgvProveedores.Columns["estado"].Visible = false;
+                SetHeader("nombre_proveedor", "Nombre");
+                SetHeader("telefono_proveedor", "Teléfono");
+                SetHeader("correo_proveedor", "Correo");
+                SetHeader("direccion_proveedor", "Dirección");
+                SetHeader("productos", "Productos");
+                SetHeader("observaciones", "Observaciones");
+
+                AgregarBotonesAccion();
+
+                ActualizarBotonesEstado();
+
+                dgvProveedores.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error: " + ex.Message);
+                MessageBox.Show("Error al cargar proveedores:\n" + ex.Message,
+                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void SetHeader(string col, string texto)
+        {
+            if (dgvProveedores.Columns.Contains(col))
+                dgvProveedores.Columns[col].HeaderText = texto;
+        }
+
+        private void AgregarBotonesAccion()
+        {
+            DataGridViewButtonColumn colEditar = new DataGridViewButtonColumn();
+
+            colEditar.Name = "colEditar";
+            colEditar.HeaderText = "Editar";
+            colEditar.Text = "Editar";
+            colEditar.UseColumnTextForButtonValue = true;
+            colEditar.FlatStyle = FlatStyle.Flat;
+            colEditar.Width = 90;
+
+            colEditar.DefaultCellStyle.BackColor = ColorEditar;
+            colEditar.DefaultCellStyle.ForeColor = Color.White;
+            colEditar.DefaultCellStyle.Font = new Font("Segoe UI", 8.5f, FontStyle.Bold);
+
+            dgvProveedores.Columns.Add(colEditar);
+            DataGridViewButtonColumn colEstado = new DataGridViewButtonColumn();
+
+            colEstado.Name = "colEstado";
+            colEstado.HeaderText = "Estado";
+
+            colEstado.UseColumnTextForButtonValue = false;
+
+            colEstado.FlatStyle = FlatStyle.Flat;
+
+            colEstado.Width = 110;
+
+            colEstado.DefaultCellStyle.ForeColor = Color.White;
+            colEstado.DefaultCellStyle.Font = new Font("Segoe UI", 8.5f, FontStyle.Bold);
+
+            dgvProveedores.Columns.Add(colEstado);
+        }
+
+        private void ActualizarBotonesEstado()
+        {
+            foreach (DataGridViewRow fila in dgvProveedores.Rows)
+            {
+                if (fila.IsNewRow)
+                    continue;
+                bool activo = Convert.ToBoolean(fila.Cells["estado"].Value);
+
+                if (activo)
+                {
+                    fila.Cells["colEstado"].Value = "Desactivar";
+                    fila.Cells["colEstado"].Style.BackColor = ColorDesactivar;
+                }
+                else
+                {
+                    fila.Cells["colEstado"].Value = "Reactivar";
+                    fila.Cells["colEstado"].Style.BackColor = ColorReactivar;
+                }
+
+                fila.Cells["colEstado"].Style.ForeColor = Color.White;
+
+                if (activo)
+                {
+                    fila.Cells["colEditar"].Style.BackColor = ColorEditar;
+                }
+                else
+                {
+                    fila.Cells["colEditar"].Style.BackColor = ColorEditarOff;
+                }
+
+                fila.Cells["colEditar"].Style.ForeColor = Color.White;
             }
         }
 
         private void dgvProveedores_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            dgvProveedores.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        }
+            if (e.RowIndex < 0) return;
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            frmMenu menu = new frmMenu();
-            menu.ShowDialog();
-            this.Hide();
-        }
+            string colName = dgvProveedores.Columns[e.ColumnIndex].Name;
 
-        private void dgvProveedores_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-        {
-            if (dgvProveedores.Columns[e.ColumnIndex].Name == "Estado")
+            DataTable dt = (DataTable)dgvProveedores.DataSource;
+            int id = Convert.ToInt32(dt.Rows[e.RowIndex]["id_proveedor"]);
+            bool activo = Convert.ToBoolean(dt.Rows[e.RowIndex]["estado"]);
+
+            if (colName == "colEditar")
             {
-
-                bool activo = Convert.ToBoolean(
-                    dgvProveedores.Rows[e.RowIndex]
-                    .Cells["estado"].Value);
-
-
-                if (activo)
-                {
-                    e.Value = "Desactivar";
-                }
-                else
-                {
-                    e.Value = "Activar";
-                }
-            }
-        }
-        private void dgvProveedores_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-            if (e.RowIndex < 0)
-                return;
-
-
-            string columna = dgvProveedores.Columns[e.ColumnIndex].Name;
-
-
-
-            // BOTON EDITAR
-            if (columna == "Editar")
-            {
-
-                bool activo = Convert.ToBoolean(
-                dgvProveedores.Rows[e.RowIndex]
-                .Cells["estado"].Value);
-
-
-
                 if (!activo)
                 {
                     MessageBox.Show(
-                    "No puede editar un proveedor desactivado.");
+                        "No puede editar un proveedor desactivado.\nReactívelo primero.",
+                        "Proveedor inactivo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                     return;
                 }
 
+                FrmEditarProveedor frm = new FrmEditarProveedor(id);
 
-
-                int id = Convert.ToInt32(
-                dgvProveedores.Rows[e.RowIndex]
-                .Cells["id_proveedor"].Value);
-
-
-
-                // Abrir formulario editar
-               FrmEditarProveedor frm = new FrmEditarProveedor(id);
-                frm.ShowDialog();
-
-
-                // Actualizar tabla después de editar
-                CargarProveedores();
-
+                if (frm.ShowDialog() == DialogResult.OK)
+                {
+                    CargarProveedores();
+                }
             }
-
-
-
-
-            // BOTON ACTIVAR/DESACTIVAR
-            if (columna == "Estado")
+            else if (colName == "colEstado")
             {
+                string accion = activo ? "desactivar" : "reactivar";
+                string mensaje = activo
+                    ? "¿Desea desactivar este proveedor?"
+                    : "¿Desea reactivar este proveedor?";
 
-                int id = Convert.ToInt32(
-                dgvProveedores.Rows[e.RowIndex]
-                .Cells["id_proveedor"].Value);
-
-
-
-                bool activo = Convert.ToBoolean(
-                dgvProveedores.Rows[e.RowIndex]
-                .Cells["estado"].Value);
-
-
-
-                if (activo)
-                {
-
-                    DialogResult r = MessageBox.Show(
-                    "¿Desea desactivar este proveedor?",
-                    "Confirmar",
+                DialogResult r = MessageBox.Show(
+                    mensaje,
+                    $"Confirmar {accion}",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
-
-
-                    if (r == DialogResult.Yes)
-                    {
-                        CambiarEstado(id, false);
-                    }
-
-                }
-                else
-                {
-
-                    DialogResult r = MessageBox.Show(
-                    "¿Desea reactivar este proveedor?",
-                    "Confirmar",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-
-
-                    if (r == DialogResult.Yes)
-                    {
-                        CambiarEstado(id, true);
-                    }
-
-                }
-
+                if (r == DialogResult.Yes)
+                    CambiarEstado(id, !activo);
             }
-
         }
 
-        private void CambiarEstado(int id, bool estado)
+        private void CambiarEstado(int id, bool nuevoEstado)
         {
-
-            using (SqlConnection cn = new SqlConnection(conexion))
+            try
             {
+                using (SqlConnection cn = new SqlConnection(_conexion))
+                {
+                    cn.Open();
 
-                cn.Open();
+                    string query =
+                        @"UPDATE Proveedor
+                          SET estado = @estado
+                          WHERE id_proveedor = @id";
 
+                    SqlCommand cmd = new SqlCommand(query, cn);
+                    cmd.Parameters.AddWithValue("@estado", nuevoEstado);
+                    cmd.Parameters.AddWithValue("@id", id);
+                    cmd.ExecuteNonQuery();
+                }
 
-                string query =
-                @"UPDATE Proveedor
-          SET estado=@estado
-          WHERE id_proveedor=@id";
+                string resultado = nuevoEstado ? "reactivado" : "desactivado";
+                MessageBox.Show($"Proveedor {resultado} correctamente.", "Éxito",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-
-                SqlCommand cmd = new SqlCommand(query, cn);
-
-
-                cmd.Parameters.AddWithValue("@estado", estado);
-
-                cmd.Parameters.AddWithValue("@id", id);
-
-
-                cmd.ExecuteNonQuery();
-
+                CargarProveedores();
             }
-
-
-            CargarProveedores();
-
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cambiar estado:\n" + ex.Message,
+                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnNew_Click(object sender, EventArgs e)
         {
-
+            nuevoProvedor novo = new nuevoProvedor();
+            novo.Show();
+            this.Hide();
+            CargarProveedores(); 
         }
-    }//aqui es del form
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            frmMprov menu = new frmMprov();
+            menu.Show();
+            this.Hide();
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e) { }
+    }
 }

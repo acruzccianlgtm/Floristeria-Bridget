@@ -84,9 +84,6 @@ namespace FloristeriaBridget.Forms
 
             int top = 75;
 
-            // ── Nombre ────────────────────────────────────────────────
-            /*AgregarTexto("Nombre del producto:", out lblNombre, out txtNombre, top);
-            top += 50;*/
 
             AgregarTexto("Nombre del producto:", out lblNombre, out txtNombre, top);
             top += 50;
@@ -104,21 +101,6 @@ namespace FloristeriaBridget.Forms
 
             if (_esEdicion)
             {
-                AgregarTexto("Cantidad:", out lblCantidad, out txtCantidad, top);
-                top += 32;
-
-                lblInfoStock = new Label
-                {
-                    Text      = "ℹ La diferencia con el stock actual se suma o resta automáticamente.",
-                    Font      = new Font("Segoe UI", 7.5f, FontStyle.Italic),
-                    ForeColor = Color.FromArgb(130, 80, 130),
-                    Location  = new Point(25, top),
-                    Size      = new Size(385, 18),
-                    AutoSize  = false
-                };
-                this.Controls.Add(lblInfoStock);
-                top += 26;
-
                 AgregarTexto("Precio unitario (L.):", out lblPrecio, out txtPrecio, top);
                 top += 50;
 
@@ -245,11 +227,10 @@ namespace FloristeriaBridget.Forms
 
         private void RellenarFormulario()
         {
-            txtNombre.Text   = _productoOriginal.NombreProducto;
-            txtCantidad.Text = _productoOriginal.Stock.ToString();
-            txtPrecio.Text   = _productoOriginal.PrecioUnitario.ToString("N2");
-            txtPrecioH.Text  = _productoOriginal.PrecioHistorico.ToString("N2");
-            dtpFecha.Value   = _productoOriginal.FechaIngreso;
+            txtNombre.Text = _productoOriginal.NombreProducto;
+            txtPrecio.Text = _productoOriginal.PrecioUnitario.ToString("N2");
+            txtPrecioH.Text = _productoOriginal.PrecioHistorico.ToString("N2");
+            dtpFecha.Value = _productoOriginal.FechaIngreso;
 
             if (cmbCategoria.DataSource != null)
                 cmbCategoria.SelectedValue = _productoOriginal.IdCategoria;
@@ -264,36 +245,33 @@ namespace FloristeriaBridget.Forms
 
             if (_esEdicion)
             {
-                int cantidadIngresada = int.Parse(txtCantidad.Text);
-                int stockAnterior     = _productoOriginal.Stock;
-                int diferencia        = cantidadIngresada - stockAnterior;
-                int nuevoStock        = stockAnterior + diferencia; 
-
                 Producto p = new Producto
                 {
-                    IdProducto      = _productoOriginal.IdProducto,
-                    NombreProducto  = txtNombre.Text.Trim(),
-                    IdCategoria     = Convert.ToInt32(cmbCategoria.SelectedValue),
-                    IdProveedor     = Convert.ToInt32(cmbProveedor.SelectedValue),
-                    Stock           = nuevoStock,
-                    PrecioUnitario  = decimal.Parse(txtPrecio.Text),
+                    IdProducto = _productoOriginal.IdProducto,
+                    NombreProducto = txtNombre.Text.Trim(),
+                    IdCategoria = Convert.ToInt32(cmbCategoria.SelectedValue),
+                    IdProveedor = Convert.ToInt32(cmbProveedor.SelectedValue),
+                    Stock = _productoOriginal.Stock,
+                    PrecioUnitario = decimal.Parse(txtPrecio.Text),
                     PrecioHistorico = decimal.Parse(txtPrecioH.Text),
-                    FechaIngreso    = dtpFecha.Value,
-                    Cantidad        = cantidadIngresada
+                    FechaIngreso = dtpFecha.Value
                 };
 
                 if (_dal.Actualizar(p))
                 {
-                    string signo = diferencia >= 0 ? "+" : "";
                     MessageBox.Show(
-                        $"Producto actualizado correctamente.\n" +
-                        $"Stock: {stockAnterior} → {nuevoStock}  ({signo}{diferencia})",
-                        "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        "Producto actualizado correctamente.",
+                        "Éxito",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
                     this.DialogResult = DialogResult.OK;
                     this.Close();
                 }
                 else
+                {
                     MostrarError("No se pudo actualizar el producto.");
+                }
             }
             else
             {
@@ -340,8 +318,6 @@ namespace FloristeriaBridget.Forms
 
             if (_esEdicion)
             {
-                if (!int.TryParse(txtCantidad.Text, out int cant) || cant < 0)
-                { MostrarError("La cantidad debe ser un número entero no negativo."); return false; }
 
                 if (!decimal.TryParse(txtPrecioH.Text, out _))
                 { MostrarError("El precio histórico debe ser un número válido."); return false; }

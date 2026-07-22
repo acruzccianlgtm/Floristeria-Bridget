@@ -299,7 +299,6 @@ namespace FloristLogin
                 txtContrasena.Focus();
                 return;
             }
-
             try
             {
                 using (SqlConnection conn = new SqlConnection(_connStr))
